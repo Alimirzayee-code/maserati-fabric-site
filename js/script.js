@@ -61,4 +61,146 @@ document.addEventListener('DOMContentLoaded', () => {
     const href = link.getAttribute('href');
     if (href === path) link.classList.add('active');
   });
+
+  // --- Chatbot Widget ---
+  const chatbotToggle = document.getElementById('chatbotToggle');
+  const minimizeBtn = document.getElementById('minimizeBtn');
+  const chatbotContainer = document.querySelector('.chatbot-container');
+  const chatForm = document.getElementById('chatForm');
+  const chatInput = document.getElementById('chatInput');
+  const chatMessages = document.getElementById('chatMessages');
+  
+  let animation = null;
+  
+  console.log('Chatbot elements:', {
+    toggle: !!chatbotToggle,
+    minimize: !!minimizeBtn,
+    container: !!chatbotContainer,
+    form: !!chatForm,
+    input: !!chatInput,
+    lottie: typeof lottie !== 'undefined'
+  });
+  
+  // Initialize Lottie animation (but don't autoplay)
+  if (typeof lottie !== 'undefined') {
+    try {
+      animation = lottie.loadAnimation({
+        container: document.getElementById('lottie-container'),
+        renderer: 'svg',
+        loop: true,
+        autoplay: false, // Don't autoplay - control manually
+        path: 'assets/chatbot-animation.json'
+      });
+      
+      animation.addEventListener('DOMLoaded', () => {
+        console.log('✅ Chatbot animation loaded');
+        animation.stop(); // Make sure it's stopped initially
+      });
+      
+      animation.addEventListener('data_failed', () => {
+        console.error('❌ Failed to load animation JSON');
+      });
+      
+    } catch (error) {
+      console.error('❌ Error loading animation:', error);
+    }
+  }
+  
+  if (chatbotToggle && minimizeBtn && chatbotContainer) {
+    // Toggle chatbot visibility
+    chatbotToggle.addEventListener('click', () => {
+      const isOpen = chatbotContainer.classList.contains('open');
+      if (isOpen) {
+        // Close chatbot
+        chatbotContainer.classList.remove('open');
+        chatbotToggle.style.display = 'flex';
+        // Stop animation (go to sleep)
+        if (animation) {
+          animation.stop();
+        }
+        console.log('💤 Chatbot closed - animation stopped');
+      } else {
+        // Open chatbot
+        chatbotContainer.classList.add('open');
+        chatbotToggle.style.display = 'none';
+        // Play animation (wake up)
+        if (animation) {
+          animation.play();
+        }
+        console.log('👋 Chatbot opened - animation playing');
+        // Focus input
+        setTimeout(() => chatInput && chatInput.focus(), 300);
+      }
+    });
+
+    // Minimize chatbot
+    minimizeBtn.addEventListener('click', () => {
+      chatbotContainer.classList.remove('open');
+      chatbotToggle.style.display = 'flex';
+      // Stop animation (go to sleep)
+      if (animation) {
+        animation.stop();
+      }
+      console.log('💤 Chatbot minimized - animation stopped');
+    });
+
+    // Chat form submission
+    if (chatForm && chatInput && chatMessages) {
+      chatForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        const message = chatInput.value.trim();
+        if (!message) return;
+        
+        // Add user message
+        addMessage(message, 'user');
+        chatInput.value = '';
+        
+        // Simulate bot response
+        setTimeout(() => {
+          const response = getBotResponse(message);
+          addMessage(response, 'bot');
+        }, 500);
+      });
+    }
+  } else {
+    console.error('❌ Chatbot elements not found');
+  }
+  
+  // Add message to chat
+  function addMessage(text, type) {
+    if (!chatMessages) return;
+    
+    const messageDiv = document.createElement('div');
+    messageDiv.className = type === 'user' ? 'user-message' : 'bot-message';
+    
+    const p = document.createElement('p');
+    p.textContent = text;
+    
+    messageDiv.appendChild(p);
+    chatMessages.appendChild(messageDiv);
+    
+    // Scroll to bottom
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  }
+  
+  // Simple bot responses
+  function getBotResponse(message) {
+    const lowerMessage = message.toLowerCase();
+    
+    // Persian responses
+    if (lowerMessage.includes('قیمت') || lowerMessage.includes('price')) {
+      return 'برای دریافت قیمت‌های به‌روز، لطفاً با شماره 09136947731 تماس بگیرید.';
+    } else if (lowerMessage.includes('محصول') || lowerMessage.includes('پارچه') || lowerMessage.includes('product')) {
+      return 'ما انواع پارچه مازراتی، کتان، لنین و استر داریم. صفحه محصولات را ببینید!';
+    } else if (lowerMessage.includes('تماس') || lowerMessage.includes('contact')) {
+      return 'می‌تونید از طریق شماره 09136947731 یا اینستاگرام @zarnegar435 با ما تماس بگیرید.';
+    } else if (lowerMessage.includes('سلام') || lowerMessage.includes('hello') || lowerMessage.includes('hi')) {
+      return 'سلام! خوش اومدید. چطور می‌تونم کمکتون کنم؟';
+    } else if (lowerMessage.includes('ممنون') || lowerMessage.includes('thanks')) {
+      return 'خواهش می‌کنم! برای هر سوالی اینجام 😊';
+    } else {
+      return 'متوجه نشدم. لطفاً سوال خود را واضح‌تر بپرسید یا با شماره 09136947731 تماس بگیرید.';
+    }
+  }
 });

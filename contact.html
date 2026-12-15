@@ -19,6 +19,7 @@
       <ul>
         <li><a href="index.html">خانه</a></li>
         <li><a href="products.html">محصولات</a></li>
+        <li><a href="gallery.html">گالری</a></li>
         <li><a href="about.html">درباره ما</a></li>
         <li><a href="contact.html" class="active">تماس با ما</a></li>
       </ul>
@@ -39,7 +40,16 @@
         <div class="icon">📞</div>
         <div>
           <strong>تماس تلفنی</strong>
-          <p style="margin:4px 0 0;">09123456789</p>
+          <p style="margin:4px 0 0;">09136947731</p>
+        </div>
+      </div>
+      <div class="item">
+        <div class="icon">💬</div>
+        <div>
+          <strong>واتساپ</strong>
+          <p style="margin:4px 0 0;">
+            <a href="https://wa.me/989136947731" target="_blank" rel="noopener">09136947731</a>
+          </p>
         </div>
       </div>
       <div class="item">
@@ -92,7 +102,8 @@
     <div>
       <h4>تماس</h4>
       <ul>
-        <li>📞 09123456789</li>
+        <li>📞 09136947731</li>
+        <li>💬 <a href="https://wa.me/989136947731" target="_blank" rel="noopener">واتساپ 09136947731</a></li>
         <li>📷 @zarnegar435 (اینستاگرام)</li>
       </ul>
     </div>
@@ -102,6 +113,47 @@
   </div>
 </footer>
 
+<!-- Chatbot Widget -->
+<div class="chatbot-container">
+  <div class="chatbot-header">
+    <h3>دستیار هوشمند</h3>
+    <button class="chatbot-minimize" id="minimizeBtn" aria-label="بستن">×</button>
+  </div>
+  <div class="chatbot-body">
+    <div id="lottie-container"></div>
+    <div class="chatbot-messages" id="chatMessages">
+      <div class="bot-message">
+        <p>👋 سلام! من می‌تونم در مورد پارچه‌ها کمکتون کنم.</p>
+      </div>
+      <div class="bot-message">
+        <p>درباره محصولات یا قیمت‌ها سوالی دارید؟</p>
+      </div>
+    </div>
+  </div>
+  <div class="chatbot-input-container">
+    <form id="chatForm" class="chat-form">
+      <input 
+        type="text" 
+        id="chatInput" 
+        placeholder="سوال خود را بنویسید..." 
+        autocomplete="off"
+        dir="rtl"
+      />
+      <button type="submit" class="chat-send-btn" aria-label="ارسال">
+        <span>📤</span>
+      </button>
+    </form>
+  </div>
+  <div class="chatbot-footer">
+    <a href="contact.html" class="chatbot-btn">تماس با ما</a>
+    <a href="products.html" class="chatbot-btn">محصولات</a>
+  </div>
+</div>
+
+<button class="chatbot-toggle" id="chatbotToggle" aria-label="باز کردن چت">💬</button>
+
+<!-- Lottie Animation Library -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie.min.js"></script>
 <script src="js/script.js"></script>
 </body>
 </html>

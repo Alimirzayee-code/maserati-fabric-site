@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chatbot Test</title>
+<style>
+body {
+  margin: 0;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  background: #f5f5f5;
+}
+.test-info {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+.test-info h2 {
+  margin-top: 0;
+  color: #6b1623;
+}
+.status {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-weight: bold;
+  margin: 5px 0;
+}
+.status.success { background: #4CAF50; color: white; }
+.status.error { background: #f44336; color: white; }
+.chatbot-toggle {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #e4c876, #c9a24b);
+  border: none;
+  color: #2a1a06;
+  font-size: 1.8rem;
+  cursor: pointer;
+  box-shadow: 0 14px 36px rgba(60,20,20,.14);
+  transition: .3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+.chatbot-toggle:hover {
+  transform: scale(1.1);
+}
+.chatbot-container {
+  position: fixed;
+  bottom: 90px;
+  left: 20px;
+  width: 380px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 14px 36px rgba(60,20,20,.14);
+  display: none;
+  flex-direction: column;
+  max-height: 600px;
+  z-index: 999;
+}
+.chatbot-container.open {
+  display: flex;
+}
+.chatbot-header {
+  background: linear-gradient(120deg, #4a0e18 0%, #6b1623 60%, #241a1e 100%);
+  color: #e4c876;
+  padding: 16px 20px;
+  border-radius: 16px 16px 0 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.chatbot-header h3 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+.chatbot-minimize {
+  background: none;
+  border: none;
+  color: #e4c876;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+.chatbot-body {
+  padding: 20px;
+  overflow-y: auto;
+  flex-grow: 1;
+}
+#lottie-container {
+  width: 100%;
+  height: 300px;
+}
+</style>
+</head>
+<body>
+
+<div class="test-info">
+  <h2>🧪 Chatbot Debug Test Page</h2>
+  <p><strong>Purpose:</strong> Test chatbot animation and functionality</p>
+  
+  <div id="status">
+    <p><strong>Status:</strong></p>
+    <div id="lottie-status" class="status">Checking Lottie...</div>
+    <div id="json-status" class="status">Checking JSON...</div>
+  </div>
+  
+  <div id="console-output" style="margin-top: 20px;">
+    <p><strong>Console Output:</strong></p>
+    <pre id="logs" style="background: #f0f0f0; padding: 10px; border-radius: 5px; max-height: 200px; overflow-y: auto;"></pre>
+  </div>
+  
+  <div style="margin-top: 20px;">
+    <button onclick="testAnimation()" style="padding: 10px 20px; background: #6b1623; color: white; border: none; border-radius: 5px; cursor: pointer;">
+      🔄 Reload Animation
+    </button>
+  </div>
+</div>
+
+<!-- Chatbot Widget -->
+<div class="chatbot-container" id="chatbotContainer">
+  <div class="chatbot-header">
+    <h3>Chatbot Test</h3>
+    <button class="chatbot-minimize" id="minimizeBtn">×</button>
+  </div>
+  <div class="chatbot-body">
+    <div id="lottie-container"></div>
+  </div>
+</div>
+
+<button class="chatbot-toggle" id="chatbotToggle">💬</button>
+
+<!-- Lottie Library -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie.min.js"></script>
+
+<script>
+// Console logging
+const logsEl = document.getElementById('logs');
+function log(message) {
+  console.log(message);
+  logsEl.textContent += message + '\n';
+  logsEl.scrollTop = logsEl.scrollHeight;
+}
+
+// Check Lottie
+document.addEventListener('DOMContentLoaded', () => {
+  const lottieStatus = document.getElementById('lottie-status');
+  const jsonStatus = document.getElementById('json-status');
+  
+  // Check if Lottie loaded
+  if (typeof lottie !== 'undefined') {
+    lottieStatus.textContent = '✅ Lottie Loaded';
+    lottieStatus.className = 'status success';
+    log('✅ Lottie library loaded successfully');
+  } else {
+    lottieStatus.textContent = '❌ Lottie Failed';
+    lottieStatus.className = 'status error';
+    log('❌ Lottie library failed to load');
+  }
+  
+  // Try to load animation
+  testAnimation();
+  
+  // Setup toggle
+  const toggle = document.getElementById('chatbotToggle');
+  const container = document.getElementById('chatbotContainer');
+  const minimize = document.getElementById('minimizeBtn');
+  
+  toggle.addEventListener('click', () => {
+    container.classList.toggle('open');
+    log('🔄 Chatbot toggled');
+  });
+  
+  minimize.addEventListener('click', () => {
+    container.classList.remove('open');
+    log('➖ Chatbot minimized');
+  });
+});
+
+let animation;
+function testAnimation() {
+  const logsEl = document.getElementById('logs');
+  const jsonStatus = document.getElementById('json-status');
+  
+  log('🔄 Attempting to load animation...');
+  
+  if (typeof lottie === 'undefined') {
+    log('❌ Lottie not available');
+    jsonStatus.textContent = '❌ Lottie Required';
+    jsonStatus.className = 'status error';
+    return;
+  }
+  
+  try {
+    if (animation) {
+      animation.destroy();
+      log('🗑️ Previous animation destroyed');
+    }
+    
+    animation = lottie.loadAnimation({
+      container: document.getElementById('lottie-container'),
+      renderer: 'svg',
+      loop: true,
+      autoplay: true,
+      path: 'assets/chatbot-animation.json'
+    });
+    
+    animation.addEventListener('DOMLoaded', () => {
+      log('✅ Animation loaded successfully!');
+      jsonStatus.textContent = '✅ Animation Working';
+      jsonStatus.className = 'status success';
+    });
+    
+    animation.addEventListener('data_failed', () => {
+      log('❌ Failed to load JSON file');
+      jsonStatus.textContent = '❌ JSON Failed';
+      jsonStatus.className = 'status error';
+    });
+    
+    log('📡 Loading from: assets/chatbot-animation.json');
+    
+  } catch (error) {
+    log('❌ Error: ' + error.message);
+    jsonStatus.textContent = '❌ Error';
+    jsonStatus.className = 'status error';
+  }
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,104 @@
+================================================================================
+MASERATI FABRIC SITE - SETUP INSTRUCTIONS
+================================================================================
+
+✅ PROJECT STATUS: CLONED AND READY FOR DEVELOPMENT
+
+Project Location: c:\Users\Ariyana-Soft\Desktop\pro ali\maserati-fabric-site
+Repository: https://github.com/Alimirzayee-code/maserati-fabric-site.git
+
+================================================================================
+1. UNDERSTAND THE PROJECT
+================================================================================
+
+What is this?
+- A modern website for a Persian fabric business
+- Built with vanilla HTML, CSS, and JavaScript
+- Fully responsive with RTL (Right-to-Left) support
+- Features: Product gallery, filtering, lightbox, contact form
+
+Main Files:
+- index.html, products.html, about.html, contact.html
+- css/style.css (all styling)
+- js/script.js (all interactivity)
+
+================================================================================
+2. START LOCAL SERVER
+================================================================================
+
+METHOD A: Python (Recommended)
+  cd "c:\Users\Ariyana-Soft\Desktop\pro ali\maserati-fabric-site"
+  python -m http.server 8000
+  Open: http://localhost:8000
+
+METHOD B: Node.js
+  npx http-server
+  
+METHOD C: VS Code Live Server
+  Install extension, right-click index.html → "Open with Live Server"
+
+================================================================================
+3. TEST THE WEBSITE
+================================================================================
+
+After starting server:
+□ http://localhost:8000/
+□ http://localhost:8000/products.html
+□ http://localhost:8000/about.html
+□ http://localhost:8000/contact.html
+
+Mobile Testing:
+- Press F12 → Toggle Device Toolbar (Ctrl+Shift+M)
+- Test menu at screen < 760px
+
+================================================================================
+4. MAKE YOUR FIRST CHANGES
+================================================================================
+
+1. Update Contact Info:
+   - Find "09136947731" → Replace with your phone
+   - Find "@zarnegar435" → Replace with your Instagram
+
+2. Add Product Images:
+   - Save images to: assets/ folder
+   - Update src in products.html
+
+3. Change Colors:
+   - Edit css/style.css :root section
+   - --maroon and --gold variables
+
+4. Update Text:
+   - Edit HTML files directly
+
+================================================================================
+5. GIT WORKFLOW
+================================================================================
+
+git status              # Check changes
+git add .               # Stage all changes
+git commit -m "msg"     # Save with message
+git push origin main    # Upload to GitHub
+git pull origin main    # Download latest
+
+================================================================================
+6. NEXT STEPS
+================================================================================
+
+□ Start local server
+□ Test in browser
+□ Update contact info
+□ Add product images
+□ Test on mobile
+□ Commit changes
+□ Read DEVELOPMENT_GUIDE.md
+
+================================================================================
+
+You're ready to develop! 🚀
+
+Documentation files created:
+- DEVELOPMENT_GUIDE.md
+- QUICK_START.md
+- SETUP_INSTRUCTIONS.txt (this file)
+
+================================================================================
