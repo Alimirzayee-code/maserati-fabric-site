@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/testimonials.css">
 </head>
 <body>
 
@@ -75,6 +76,124 @@
       <div class="gallery-item" data-category="lining">
         <img src="https://images.unsplash.com/photo-1583846717393-dc2412c95ed7?auto=format&fit=crop&w=700&q=80" alt="پارچه استر پلی‌استر">
         <div class="gallery-caption">پارچه استر پلی‌استر</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Customer Testimonials Section -->
+<section style="background: var(--cream-deep); padding: 80px 20px;">
+  <div class="container">
+    <h2 class="section-title">💬 نظرات مشتریان</h2>
+    <p class="section-sub">رضایت شما، افتخار ماست</p>
+    
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <p class="testimonial-text">"کیفیت پارچه‌های مازراتی عالی بود! رنگ‌بندی زیبا و قیمت مناسب. حتماً دوباره سفارش می‌دم."</p>
+        <div class="customer-info">
+          <strong>فاطمه احمدی</strong>
+          <span>تهران</span>
+        </div>
+      </div>
+      
+      <div class="testimonial-card">
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <p class="testimonial-text">"پارچه کتان خیلی باکیفیت بود. ارسال سریع و بسته‌بندی عالی. ممنون از تیم مازراتی."</p>
+        <div class="customer-info">
+          <strong>مریم کریمی</strong>
+          <span>اصفهان</span>
+        </div>
+      </div>
+      
+      <div class="testimonial-card">
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <p class="testimonial-text">"بهترین پارچه لنین که تا حالا خریدم! قیمت مناسب و کیفیت بی‌نظیر. پیشنهاد می‌کنم."</p>
+        <div class="customer-info">
+          <strong>زهرا محمدی</strong>
+          <span>شیراز</span>
+        </div>
+      </div>
+      
+      <div class="testimonial-card">
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <p class="testimonial-text">"خدمات عالی و پاسخگویی سریع. پارچه‌ها دقیقاً مثل عکس‌ها بودن. واقعاً راضی‌ام!"</p>
+        <div class="customer-info">
+          <strong>سارا رضایی</strong>
+          <span>مشهد</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Rating & Survey Section -->
+<section style="padding: 80px 20px;">
+  <div class="container">
+    <h2 class="section-title">📊 نظر شما برای ما مهم است</h2>
+    <p class="section-sub">تجربه خرید خود را با ما به اشتراک بگذارید</p>
+    
+    <div class="rating-container">
+      <div class="rating-box">
+        <h3>کیفیت محصولات</h3>
+        <div class="rating-stars" data-rating="quality">
+          <span class="star" data-value="1">⭐</span>
+          <span class="star" data-value="2">⭐</span>
+          <span class="star" data-value="3">⭐</span>
+          <span class="star" data-value="4">⭐</span>
+          <span class="star" data-value="5">⭐</span>
+        </div>
+        <p class="rating-result" id="quality-result">امتیاز خود را انتخاب کنید</p>
+      </div>
+      
+      <div class="rating-box">
+        <h3>سرعت ارسال</h3>
+        <div class="rating-stars" data-rating="delivery">
+          <span class="star" data-value="1">⭐</span>
+          <span class="star" data-value="2">⭐</span>
+          <span class="star" data-value="3">⭐</span>
+          <span class="star" data-value="4">⭐</span>
+          <span class="star" data-value="5">⭐</span>
+        </div>
+        <p class="rating-result" id="delivery-result">امتیاز خود را انتخاب کنید</p>
+      </div>
+      
+      <div class="rating-box">
+        <h3>پشتیبانی مشتریان</h3>
+        <div class="rating-stars" data-rating="support">
+          <span class="star" data-value="1">⭐</span>
+          <span class="star" data-value="2">⭐</span>
+          <span class="star" data-value="3">⭐</span>
+          <span class="star" data-value="4">⭐</span>
+          <span class="star" data-value="5">⭐</span>
+        </div>
+        <p class="rating-result" id="support-result">امتیاز خود را انتخاب کنید</p>
+      </div>
+    </div>
+    
+    <div class="survey-form">
+      <h3>نظر کامل خود را بنویسید</h3>
+      <textarea id="customerComment" rows="4" placeholder="تجربه، پیشنهاد یا انتقاد خود را با ما در میان بگذارید..."></textarea>
+      <button class="btn submit-review-btn" onclick="submitReview()">ارسال نظر</button>
+      <p class="submit-message" id="submitMessage"></p>
+    </div>
+    
+    <div class="stats-row">
+      <div class="stat-item">
+        <div class="stat-number">98%</div>
+        <div class="stat-label">رضایت مشتریان</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">+1500</div>
+        <div class="stat-label">مشتری راضی</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">4.9/5</div>
+        <div class="stat-label">امتیاز کلی</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">+350</div>
+        <div class="stat-label">نظر مثبت</div>
       </div>
     </div>
   </div>
@@ -164,5 +283,6 @@
 <!-- Lottie Animation Library -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie.min.js"></script>
 <script src="js/script.js"></script>
+<script src="js/testimonials.js"></script>
 </body>
 </html>
